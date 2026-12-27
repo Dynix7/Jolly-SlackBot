@@ -1,14 +1,19 @@
 import { App } from "@slack/bolt";
 import { config } from "dotenv";
+import { VercelReceiver } from "@vercel/slack-bolt";
 
 config();
+
+const receiver = new VercelReceiver();
 
 const app = new App({
     signingSecret: process.env.SLACK_SIGNING_SECRET,
     token: process.env.SLACK_BOT_TOKEN,
+    receiver,
+    deferInitialization: true,
 });
 
-(async () => {
+
     app.event("member_joined_channel", async ({ event, say}) => {
         if (event.channel === process.env.CHANNEL_ID) {
             await say(`Welcome <@${event.user}> :)`);
@@ -28,6 +33,4 @@ const app = new App({
         }
     });
 
-    await app.start(process.env.PORT || 3000);
-    app.logger.info('Slack Bot is alive :)');
-})();
+export default { fetch: receiver.fetch };
