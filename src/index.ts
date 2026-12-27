@@ -15,7 +15,13 @@ const app = new App({
         }
     });
 
-    
+    app.message("jollySecret", async ({ message, say }) => {
+        if (message.channel === process.env.CHANNEL_ID) {
+            await say("niche secret said");
+        }
+    });
+
+
 
     await app.start(process.env.PORT || 3000);
     app.logger.info('Slack Bot is alive :)');
