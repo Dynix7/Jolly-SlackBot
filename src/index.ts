@@ -6,13 +6,15 @@ config();
 
 const receiver = new VercelReceiver();
 
+const signingSecret = process.env.SLACK_SIGNING_SECRET ?? "";
+const token = process.env.SLACK_BOT_TOKEN ?? "";
+
 const app = new App({
-    signingSecret: process.env.SLACK_SIGNING_SECRET,
-    token: process.env.SLACK_BOT_TOKEN,
+    signingSecret,
+    token,
     receiver,
     deferInitialization: true,
 });
-
 
     app.event("member_joined_channel", async ({ event, say}) => {
         if (event.channel === process.env.CHANNEL_ID) {
