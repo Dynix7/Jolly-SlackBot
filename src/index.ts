@@ -21,7 +21,12 @@ const app = new App({
         }
     });
 
-
+    app.command("/jollywords", async ({ command, ack, respond}) => {
+        await ack();
+        if (command.channel_id === process.env.CHANNEL_ID) {
+            await respond(`Happy Holidays <@${command.user_id}>. Have a Jolly Day! :)`)
+        }
+    });
 
     await app.start(process.env.PORT || 3000);
     app.logger.info('Slack Bot is alive :)');
